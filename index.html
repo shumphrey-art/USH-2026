@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Interactive U.S. History Regents practice lab with stimulus-based multiple choice, SEQ practice, and Civic Literacy Essay practice.">
+    <title>Regents Ready Practice Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="hero" id="top">
+      <div class="hero-media" aria-hidden="true"></div>
+      <nav class="topbar" aria-label="Primary navigation">
+        <a class="brand" href="#top" aria-label="Regents Ready home">
+          <span class="brand-mark">11</span>
+          <span>Regents Ready</span>
+        </a>
+        <div class="top-actions">
+          <button class="nav-button" data-scroll-target="unit-explorer">Units</button>
+          <button class="nav-button" data-scroll-target="practice-panel">Practice</button>
+          <button class="nav-button" data-scroll-target="writing-lab">Writing</button>
+        </div>
+      </nav>
+      <section class="hero-content" aria-labelledby="hero-title">
+        <p class="eyebrow">U.S. History & Government Framework</p>
+        <h1 id="hero-title">Regents Ready Practice Lab</h1>
+        <p class="hero-copy">
+          A sharp, student-friendly workspace for stimulus analysis, multiple choice, SEQ writing, and Civic Literacy Essay practice across every Grade 11 unit.
+        </p>
+        <div class="hero-actions">
+          <button class="primary-action" data-scroll-target="practice-panel">Start Practice</button>
+          <button class="secondary-action" data-scroll-target="unit-explorer">Explore Units</button>
+        </div>
+      </section>
+      <aside class="hero-metrics" aria-label="Exam format highlights">
+        <div>
+          <strong>28</strong>
+          <span>MC per unit</span>
+        </div>
+        <div>
+          <strong>96</strong>
+          <span>mixed review MC</span>
+        </div>
+        <div>
+          <strong>6 + 1</strong>
+          <span>civic docs and essay</span>
+        </div>
+      </aside>
+    </header>
+
+    <main>
+      <section class="exam-strip" aria-label="Practice modes">
+        <article>
+          <span class="mini-label">Part I</span>
+          <h2>Stimulus MC</h2>
+          <p>Students read a map, photo, excerpt, chart, or cartoon, then choose the best supported answer.</p>
+        </article>
+        <article>
+          <span class="mini-label">Part II</span>
+          <h2>Short Essays</h2>
+          <p>Set 1 builds context and relationships. Set 2 builds context and sourcing analysis.</p>
+        </article>
+        <article>
+          <span class="mini-label">Part III</span>
+          <h2>Civic Literacy</h2>
+          <p>Six document questions lead into an essay on a constitutional or civic issue.</p>
+        </article>
+      </section>
+
+      <section class="progress-grid" aria-label="Student progress">
+        <article class="progress-card">
+          <span class="mini-label">Accuracy</span>
+          <strong id="accuracy-stat">0%</strong>
+          <p id="accuracy-subtext">No questions answered yet.</p>
+        </article>
+        <article class="progress-card">
+          <span class="mini-label">Units Touched</span>
+          <strong id="units-stat">0 / 11</strong>
+          <p>Practice is saved in this browser.</p>
+        </article>
+        <article class="progress-card timer-card">
+          <span class="mini-label">Focus Timer</span>
+          <strong id="timer-display">00:00</strong>
+          <div class="timer-actions">
+            <button class="icon-button" id="timer-toggle" aria-label="Start timer">Start</button>
+            <button class="icon-button" id="timer-reset" aria-label="Reset timer">Reset</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="unit-shell" id="unit-explorer" aria-labelledby="unit-heading">
+        <div class="section-heading">
+          <p class="eyebrow">Complete course coverage</p>
+          <h2 id="unit-heading">Every unit has sources, images, writing, and MC practice.</h2>
+        </div>
+        <div class="unit-layout">
+          <aside class="unit-rail" aria-label="U.S. History units">
+            <div id="unit-list" class="unit-list"></div>
+          </aside>
+          <article class="unit-detail" id="unit-detail" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <section class="practice-shell" id="practice-panel" aria-labelledby="practice-heading">
+        <div class="practice-head">
+          <div>
+            <p class="eyebrow">Practice studio</p>
+            <h2 id="practice-heading">Choose the work your class needs today.</h2>
+          </div>
+          <label class="select-label" for="unit-select">
+            Unit
+            <select id="unit-select"></select>
+          </label>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="Practice modes">
+          <button class="mode-tab active" type="button" data-mode="sources" role="tab" aria-selected="true">Source Bank</button>
+          <button class="mode-tab" type="button" data-mode="study" role="tab" aria-selected="false">Study Guide</button>
+          <button class="mode-tab" type="button" data-mode="vocab" role="tab" aria-selected="false">Vocabulary</button>
+          <button class="mode-tab" type="button" data-mode="mc" role="tab" aria-selected="false">Multiple Choice</button>
+          <button class="mode-tab" type="button" data-mode="exam" role="tab" aria-selected="false">Full Review Bank</button>
+          <button class="mode-tab" type="button" data-mode="cases" role="tab" aria-selected="false">Court Cases</button>
+          <button class="mode-tab" type="button" data-mode="seq" role="tab" aria-selected="false">SEQ Practice</button>
+          <button class="mode-tab" type="button" data-mode="civic" role="tab" aria-selected="false">Civic Literacy</button>
+          <button class="mode-tab" type="button" data-mode="writing" role="tab" aria-selected="false">Writing Guide</button>
+          <button class="mode-tab" type="button" data-mode="teacher" role="tab" aria-selected="false">Teacher Tools</button>
+        </div>
+
+        <div class="mode-panel" id="mode-panel" aria-live="polite"></div>
+      </section>
+
+      <section class="writing-lab" id="writing-lab" aria-labelledby="writing-heading">
+        <div>
+          <p class="eyebrow">Teacher-ready routines</p>
+          <h2 id="writing-heading">Fast practice formats that keep students moving.</h2>
+        </div>
+        <div class="routine-grid">
+          <article>
+            <span class="routine-number">01</span>
+            <h3>Three-Minute Sourcing</h3>
+            <p>Students name the author, audience, purpose, and one reliability limit before answering.</p>
+          </article>
+          <article>
+            <span class="routine-number">02</span>
+            <h3>SEQ Sentence Stack</h3>
+            <p>Context sentence, evidence sentence, relationship or sourcing sentence, then a precise wrap-up.</p>
+          </article>
+          <article>
+            <span class="routine-number">03</span>
+            <h3>Civic Claim Check</h3>
+            <p>Students connect the issue, effort, result, and outside knowledge before drafting the essay.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Original classroom practice materials aligned to the NYSED U.S. History & Government Framework format. Not an official NYSED exam.</p>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
